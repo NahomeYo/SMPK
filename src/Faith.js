@@ -475,7 +475,7 @@ And in one holy, catholic and apostolic church. We confess one baptism for the r
                         <div className="timeline" style={{ display: 'flex', position: 'relative' }}>
                             <span>
 
-                                {leftTimeSlot(<Title crossFill="var(--sixthly)" service={<h1 style={{ color: 'var(--thirdly)', textAlign: 'start' }}>33–100 A.D.</h1>} time={<p style={{ color: 'var(--primary)', textAlign: "start" }}>Christianity spread across the Roman Empire. The Church established four main centers: <b style={{ fontWeight: 'bolder', color: 'var(--thirdly)' }}>Jerusalem, Antioch, Alexandria, and Rome.</b> These were the early leadership hubs of the Christian Church.</p>} crossFill='var(--thirdly)' />)}
+                                {leftTimeSlot(<Title crossFill="var(--sixthly)" service={<h1 style={{ color: 'var(--thirdly)', textAlign: 'start' }}>33–100 A.D.</h1>} time={<p style={{ color: 'var(--primary)', textAlign: "start" }}>Christianity spread across the Roman Empire. The Church established four main centers: <b style={{ fontWeight: 'bolder', color: 'var(--thirdly)' }}>Jerusalem, Antioch, Alexandria, and Rome.</b> These were the early leadership hubs of the Christian Church.</p>} />)}
 
                                 <ul></ul>
 

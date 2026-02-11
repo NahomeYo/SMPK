@@ -78,7 +78,7 @@ export const Navbar = () => {
     }, [handleResize]);
 
     useEffect(() => {
-        const handleScroll = () => setScroll(window.scrollY > 10);
+        const handleScroll = () => setScroll(false); // Disable background change on scroll
         window.addEventListener("scroll", handleScroll);
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
@@ -101,6 +101,14 @@ export const Navbar = () => {
             setLoading({ fadeIn: false, fadeOut: true });
         }, 2000);
     };
+
+    useEffect(() => {
+        if (expandBurger) {
+            document.body.style.overflow = "hidden"; // Disable scrolling when menu expands
+        } else {
+            document.body.style.overflow = ""; // Re-enable scrolling when menu collapses
+        }
+    }, [expandBurger]);
 
     useEffect(() => {
         const menu = document.querySelector(".menuContainer");
@@ -224,7 +232,7 @@ export const Navbar = () => {
                 {resize === 2 && (
                     <button
                         className={`hamburgerMenu ${expandBurger ? "open" : ""}`}
-                        onClick={() => setExpandBurger((prev) => !prev)}
+                        onClick={() => setExpandBurger(false)}
                     >
                         <span></span>
                         <span></span>
@@ -232,7 +240,14 @@ export const Navbar = () => {
                     </button>
                 )}
 
-                <nav className={`navContainer ${scroll ? "scroll" : ""}`}>
+                <nav className={`navContainer ${scroll ? "scroll" : ""}`}
+                    style={{
+                        transform: (expandBurger && resize === 2) ? 'translateY(50%)' : '',
+                        height: (expandBurger && resize === 2) ? '50vh' : 'auto',
+                                                overflow: "visible",
+
+                    }}
+                >
                     <span className="navGroup leftNav">
                         <li
                             className="link"
@@ -263,22 +278,31 @@ export const Navbar = () => {
                         )}
                     </span>
 
-                    <span className="navGroup centerLogo">
-                        <img
-                            onClick={() => activateLoad(0)}
-                            className="smpkLogo"
-                            src={logo}
-                            alt="logo"
-                        />
-                    </span>
+                    {(resize === 1 || (resize === 2 && !expandBurger)) &&
+                        <span className="navGroup centerLogo">
+                            <img
+                                onClick={() => activateLoad(0)}
+                                className="smpkLogo"
+                                src={logo}
+                                alt="logo"
+                                style = {{
+                        overflow: "visible",
+                                }}
+                            />
+                        </span>
+                    }
 
-                    <span className="navGroup rightNav">
+                    <span className="navGroup rightNav"
+                    style = {{
+                        overflow: "visible",
+                    }}>
                         {resize === 1 && (
                             <li onClick={() => activateLoad(9)} className="link">
                                 <p>Gallery</p>
                             </li>
                         )}
-                        <li className="socialLinks">
+
+                        <li className="socialLinks" style={{ zIndex: 1 }}>
                             <a
                                 href="https://www.facebook.com/SMPKChurchSeattle/"
                                 target="_blank"
@@ -301,6 +325,29 @@ export const Navbar = () => {
                                 <Youtube fill="var(--thirdly)" />
                             </a>
                         </li>
+
+                        {(resize === 2 && expandBurger) && (
+                            <img
+                                onClick={() => activateLoad(0)}
+                                className="smpkLogo"
+                                src={outlineLogo}
+                                alt="logo"
+                                style=
+                                {{
+                                    display: "flex",
+                                    justifyContent: "center",
+                                    alignItems: "center",
+                                    width: "100%",
+                                    height: "100%",
+                                    overflow: "visible",
+                                    objectFit: "contain",
+                                    position: "absolute",
+                                    inset: 0,
+                                    zIndex: "0",
+                                    mixBlendMode: "overlay",
+                                    opacity: "0.25",
+                                }}
+                            />)}
                     </span>
                 </nav>
             </div>

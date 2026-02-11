@@ -1317,6 +1317,10 @@ footer h2 {
   height: 100%;
 }
 
+.rightNav {
+  position: relative;
+}
+
 @media screen and (max-width: 1000px) and (min-width: 465px) {
   .navGroup {
     flex-direction: column;
@@ -1415,7 +1419,7 @@ footer h2 {
   border-radius: 0;
   padding: 0;
   background: var(--fifthly);
-  overflow: hidden;
+  overflow: visible;
   transition: all 0.5s var(--motion);
 }
 
@@ -1424,6 +1428,9 @@ footer h2 {
   pointer-events: auto;
   transition: opacity 0.5s var(--motion);
   width: 80vw;
+  display: flex;
+  flex-direction: row;
+  overflow: visible;
 }
 
 .menuContainer.fullScreen .hamburgerMenu {
