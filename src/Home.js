@@ -16,11 +16,12 @@ import background from './img/back.svg';
 import mountains from './img/mountains.svg';
 import { Header, IconHeader, SecondaryButton, SectionBox } from './designKit/icons.js';
 import { TodaysEventsTab } from './fetchData.js';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { HomeDisplay } from './Gallery.js';
 
 export function Home() {
     const [currentSlide, nextSlide] = useState(0);
+    const [slideCount, setSlideCount] = useState(0);
 
     let dateObject = new Date();
     let month = dateObject.getMonth();
@@ -101,36 +102,61 @@ export function Home() {
             monthString = <h1></h1>;
     }
 
-    const slideshow = document.querySelectorAll(".slideImg");
+    const handleSlidesChange = useCallback((count) => {
+        setSlideCount(count);
+    }, []);
+
+    useEffect(() => {
+        if (slideCount === 0) {
+            nextSlide(0);
+            return;
+        }
+
+        if (currentSlide >= slideCount) {
+            nextSlide(0);
+        }
+    }, [currentSlide, slideCount]);
 
     function leftClick() {
         nextSlide((prev) => {
-            if (prev === 0) {
-                return slideshow.length - 1;
-            } else if (prev > 0) {
-                return prev - 1;
-            } else {
+            if (slideCount === 0) {
                 return 0;
             }
+
+            if (prev === 0) {
+                return slideCount - 1;
+            }
+
+            if (prev > 0) {
+                return prev - 1;
+            }
+
+            return 0;
         })
     }
 
     function rightClick() {
         nextSlide((prev) => {
-            if (prev === 0) {
-                return prev + 1;
-            } else if (prev === slideshow.length - 1) {
+            if (slideCount === 0) {
                 return 0;
-            } else {
+            }
+
+            if (prev === slideCount - 1) {
+                return 0;
+            }
+
+            if (prev >= 0) {
                 return prev + 1;
             }
+
+            return 0;
         })
     }
 
     function renderCross() {
         let crosses = [];
 
-        for (let i = 0; i < slideshow.length; i++) {
+        for (let i = 0; i < slideCount; i++) {
             crosses.push(<img key={i}
                 src={Cross}
                 style={{ width: i === currentSlide ? '50px' : '', transition: 'width 0.5s var(--motion)', opacity: i === currentSlide ? '100%' : '75%' }}
@@ -171,7 +197,7 @@ export function Home() {
                 </div>
 
                 <span className="homeDisplayWrapper">
-                    <HomeDisplay />
+                    <HomeDisplay currentSlide={currentSlide} onSlidesChange={handleSlidesChange} />
                 </span>
             </article>
 

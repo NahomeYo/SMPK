@@ -125,8 +125,10 @@ export const FourthlyButton = (props) => {
 
 export const SectionBox = (props) => {
     return (
-        <Link to={props.link} style={{ display: 'flex', flexDirection: 'column', position: 'relative', alignItems: 'center', gap: 'var(--space)' }}>
-            <img className='imgBox' src={props.img} alt="" style={{ borderRadius: 'var(--space)', boxShadow: '0px 5px 10px var(--fifthly)' }} />
+        <Link className="sectionBoxContainer" to={props.link} style={{ display: 'flex', flexDirection: 'column', position: 'relative', alignItems: 'center', gap: 'var(--space)' }}>
+            <span className="sectionBoxImageWrap">
+                <img className='imgBox sectionBoxImage' src={props.img} alt="" style={{ borderRadius: 'var(--space)', boxShadow: '0px 5px 10px var(--fifthly)' }} />
+            </span>
             <h2 style={{ padding: 0, margin: 0, color: 'var(--sixthly)' }}>{props.header}</h2>
             <p style={{ padding: 0, margin: 0, color: 'var(--sixthly)', textAlign: 'center' }}>{props.paragraph}</p>
         </Link>

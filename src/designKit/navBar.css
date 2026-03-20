@@ -331,15 +331,31 @@ nav span:last-of-type svg {
 }
 
 .hamburgerMenu span {
+  position: absolute;
+  left: 0;
+  top: 50%;
   width: 100%;
   height: var(--borderStroke);
   background: var(--thirdly);
   border-radius: var(--borderRadius);
   transition: all 0.5s var(--motion);
+  transform-origin: center center;
+}
+
+.hamburgerMenu span:nth-child(1) {
+  transform: translateY(-0.45rem);
+}
+
+.hamburgerMenu span:nth-child(2) {
+  transform: translateY(0);
+}
+
+.hamburgerMenu span:nth-child(3) {
+  transform: translateY(0.45rem);
 }
 
 .hamburgerMenu.open span:nth-child(1) {
-  transform: rotate(45deg) translate(8px, 8px);
+  transform: translateY(0) rotate(45deg);
 }
 
 .hamburgerMenu.open span:nth-child(2) {
@@ -347,7 +363,7 @@ nav span:last-of-type svg {
 }
 
 .hamburgerMenu.open span:nth-child(3) {
-  transform: rotate(-45deg) translate(7px, -7px);
+  transform: translateY(0) rotate(-45deg);
 }
 
 .navContainer {
@@ -402,6 +418,22 @@ nav span:last-of-type svg {
   width: 50%;
 }
 
+.socialLinks a svg {
+  transition: transform 0.25s var(--motion);
+}
+
+.socialLinks a svg path {
+  transition: fill 0.25s var(--motion);
+}
+
+.socialLinks a:hover svg {
+  transform: scale(1.12);
+}
+
+.socialLinks a:hover svg path {
+  fill: white;
+}
+
 .mobile.expanded .mainNav {
   flex-direction: row;
   width: 100%;
@@ -433,4 +465,26 @@ nav span:last-of-type svg {
 
 .linksExpand {
   width: 100%;
+}
+
+.menuContainer.mobile.expanded .options,
+.menuContainer.mobile.expanded .noOptions {
+  top: 0;
+  left: 100%;
+  right: auto;
+  width: max-content;
+}
+
+.menuContainer.mobile.expanded .options {
+  display: grid;
+  transform: translate(0.75rem, 0);
+}
+
+.menuContainer.mobile.expanded .noOptions {
+  transform: translate(0.75rem, -10px);
+}
+
+.menuContainer.mobile.expanded .options button {
+  transform: translateY(0);
+  white-space: nowrap;
 }

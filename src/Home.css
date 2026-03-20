@@ -234,6 +234,33 @@ button:focus-within {
   gap: 30px;
 }
 
+.ourChurch .articleSpanRow {
+  width: 100%;
+  justify-content: space-between;
+}
+
+.sectionBoxImageWrap {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  border-radius: var(--space);
+}
+
+.sectionBoxImageWrap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--primary);
+  opacity: 0;
+  transition: opacity 0.5s var(--motion);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.sectionBoxContainer:hover .sectionBoxImageWrap::before {
+  opacity: 0.5;
+}
+
 .sectionBoxContainer span {
   display: flex;
   flex-direction: column;
@@ -245,10 +272,20 @@ button:focus-within {
   text-align: center;
   color: var(--fifthly);
   margin: 0;
+  position: relative;
+  z-index: 2;
 }
 
 .sectionBoxContainer>img {
   object-fit: cover;
+}
+
+.sectionBoxImage {
+  object-fit: cover;
+  object-position: center center;
+  position: relative;
+  z-index: 0;
+  display: block;
 }
 
 .eventTab {

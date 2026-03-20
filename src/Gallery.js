@@ -91,15 +91,22 @@ export function Gallery(props) {
     );
 }
 
-export function HomeDisplay() {
+export function HomeDisplay({ currentSlide = 0, onSlidesChange = () => { } }) {
     const [folders, setFolders] = useState([]);
     const [folderContent, setFolderContent] = useState([]);
 
     const apiKey = 'AIzaSyBRK9N9y6O04K--_j7QhIcOTojpn7zShnE';
     const parentFolder = '1P6HfEahpx5NKvRBFBw2sJnBuclQ1G-qs';
 
-    const getDirectImageUrl = (fileId, size = 1000) => {
-        return `https://drive.google.com/thumbnail?id=${fileId}&sz=w${size}`;
+    const getImageSources = (file, size = 1600) => {
+        const thumbnail = file.thumbnailLink ? file.thumbnailLink.replace(/=s\d+$/, `=w${size}`) : null;
+
+        return [
+            thumbnail,
+            `https://www.googleapis.com/drive/v3/files/${file.id}?alt=media&key=${apiKey}`,
+            `https://drive.google.com/uc?export=view&id=${file.id}`,
+            `https://drive.google.com/thumbnail?id=${file.id}&sz=w${size}`,
+        ].filter(Boolean);
     };
 
     const fetchFolders = async () => {
@@ -117,7 +124,7 @@ export function HomeDisplay() {
     }, []);
 
     useEffect(() => {
-        const homescreenFolder = folders.find((f) => f.name === "homescreen");
+        const homescreenFolder = folders.find((f) => f.name?.toLowerCase() === "homescreen");
 
         if (homescreenFolder) {
             const fetchPhotos = async () => {
@@ -131,19 +138,40 @@ export function HomeDisplay() {
             };
 
             fetchPhotos();
+        } else if (folders.length > 0) {
+            console.log('Homescreen folder not found in Google Drive response.');
         }
     }, [folders]);
 
+    const imageFiles = folderContent.filter((f) => f.mimeType && f.mimeType.startsWith('image/'));
+
+    useEffect(() => {
+        onSlidesChange(imageFiles.length);
+    }, [imageFiles.length, onSlidesChange]);
+
     return (
         <div className="landingPagePhotos">
-            {folderContent.length > 0 && (
+            {imageFiles.length > 0 && (
                 <>
-                    {folderContent.map((f) => (
+                    {imageFiles.map((f, index) => (
                         <img
                             key={f.id}
-                            className='slideImg'
-                            src={getDirectImageUrl(f.id)}
+                            className={`slideImg ${index === currentSlide ? 'slideImgActive' : ''}`}
+                            src={getImageSources(f)[0]}
                             alt={f.name}
+                            onError={(event) => {
+                                const nextSourceIndex = Number(event.currentTarget.dataset.sourceIndex || '0') + 1;
+                                const sources = getImageSources(f);
+
+                                if (nextSourceIndex < sources.length) {
+                                    event.currentTarget.dataset.sourceIndex = String(nextSourceIndex);
+                                    event.currentTarget.src = sources[nextSourceIndex];
+                                    return;
+                                }
+
+                                event.currentTarget.style.display = 'none';
+                            }}
+                            data-source-index="0"
                         />
                     ))}
                 </>

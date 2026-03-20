@@ -13,8 +13,7 @@ export const Navbar = () => {
     const [loading, setLoading] = useState({ fadeIn: false, fadeOut: false });
     const [resize, setResize] = useState(() => {
         if (typeof window !== "undefined") {
-            if (window.innerWidth <= 1440 && window.innerWidth >= 1000) return 1;
-            if (window.innerWidth <= 1000 && window.innerWidth >= 465) return 2;
+            if (window.innerWidth <= 1000) return 2;
         }
         return 1;
     });
@@ -25,8 +24,7 @@ export const Navbar = () => {
 
     const handleResize = useCallback(() => {
         const width = window.innerWidth;
-        if (width <= 1440 && width >= 1000) setResize(1);
-        else if (width <= 1000 && width >= 465) setResize(2);
+        if (width <= 1000) setResize(2);
         else setResize(1);
     }, []);
 
@@ -42,6 +40,8 @@ export const Navbar = () => {
     }, []);
 
     const activateLoad = (pageNum) => {
+        setExpandBurger(false);
+        setDropdown(null);
         setLoading({ fadeIn: true, fadeOut: false });
         setTimeout(() => {
             const routes = [
@@ -69,31 +69,8 @@ export const Navbar = () => {
     }, [expandBurger]);
 
     useEffect(() => {
-        const menu = document.querySelector(".menuContainer");
-        const nav = document.querySelector(".navContainer");
-        const socialLinks = document.querySelector(".socialLinks");
-
-        if (!menu || !nav) return;
-
-        if (resize === 1) {
-            menu.classList.remove("mobile", "expanded");
-            menu.classList.add("fullScreen");
-            nav.classList.remove("hiddenNav");
-        }
-
-        if (resize === 2) {
-            menu.classList.remove("fullScreen");
-            menu.classList.add("mobile");
-
-            if (expandBurger) {
-                menu.classList.add("expanded");
-                socialLinks?.classList.add("linksExpand");
-                nav.classList.remove("hiddenNav");
-            } else {
-                menu.classList.remove("expanded");
-                socialLinks?.classList.remove("linksExpand");
-                nav.classList.add("hiddenNav");
-            }
+        if (resize !== 2 && expandBurger) {
+            setExpandBurger(false);
         }
     }, [resize, expandBurger]);
 
@@ -137,6 +114,32 @@ export const Navbar = () => {
         }
     };
 
+    const isExpandedMobile = resize === 2 && expandBurger;
+
+    const handleDropdownEnter = (index) => {
+        if (isExpandedMobile) {
+            return;
+        }
+
+        setDropdown(index);
+    };
+
+    const handleDropdownLeave = () => {
+        if (isExpandedMobile) {
+            return;
+        }
+
+        setDropdown(null);
+    };
+
+    const handleDropdownToggle = (index) => {
+        if (!isExpandedMobile) {
+            return;
+        }
+
+        setDropdown((prev) => (prev === index ? null : index));
+    };
+
     return (
         <>
             <div className={`loadContainer ${loading.fadeOut ? "fadeOut" : ""} ${loading.fadeIn ? "fadeIn" : ""}`}>
@@ -153,7 +156,13 @@ export const Navbar = () => {
                 onClick={() => !expandBurger && resize === 2 && setExpandBurger(true)}
             >
                 {resize === 2 && (
-                    <button className={`hamburgerMenu ${expandBurger ? "open" : ""}`} onClick={() => setExpandBurger(false)}>
+                    <button
+                        className={`hamburgerMenu ${expandBurger ? "open" : ""}`}
+                        onClick={(event) => {
+                            event.stopPropagation();
+                            setExpandBurger((prev) => !prev);
+                        }}
+                    >
                         <span></span>
                         <span></span>
                         <span></span>
@@ -161,7 +170,7 @@ export const Navbar = () => {
                 )}
 
                 <nav
-                    className={`navContainer ${scroll ? "scroll" : ""}`}
+                    className={`navContainer ${scroll ? "scroll" : ""} ${resize === 2 && !expandBurger ? "hiddenNav" : ""}`}
                     style={{
                         transform: (expandBurger && resize === 2) ? 'translateY(50%)' : '',
                         height: (expandBurger && resize === 2) ? '50vh' : 'auto',
@@ -169,11 +178,21 @@ export const Navbar = () => {
                     }}
                 >
                     <span className="navGroup leftNav">
-                        <li className="link" onMouseOver={() => setDropdown(1)} onMouseLeave={() => setDropdown(null)}>
+                        <li
+                            className="link"
+                            onMouseOver={() => handleDropdownEnter(1)}
+                            onMouseLeave={handleDropdownLeave}
+                            onClick={() => handleDropdownToggle(1)}
+                        >
                             <p>Parish</p>
                             {dropdownOptions(1)}
                         </li>
-                        <li className="link" onMouseOver={() => setDropdown(2)} onMouseLeave={() => setDropdown(null)}>
+                        <li
+                            className="link"
+                            onMouseOver={() => handleDropdownEnter(2)}
+                            onMouseLeave={handleDropdownLeave}
+                            onClick={() => handleDropdownToggle(2)}
+                        >
                             <p>Faith</p>
                             {dropdownOptions(2)}
                         </li>
@@ -203,7 +222,7 @@ export const Navbar = () => {
                             </li>
                         )}
 
-                        <li className="socialLinks" style={{ zIndex: 1 }}>
+                        <li className={`socialLinks ${expandBurger && resize === 2 ? "linksExpand" : ""}`} style={{ zIndex: 1 }}>
                             <a href="https://www.facebook.com/SMPKChurchSeattle/" target="_blank" rel="noopener noreferrer">
                                 <Facebook fill="var(--thirdly)" />
                             </a>
