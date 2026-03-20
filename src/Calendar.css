@@ -1,0 +1,71 @@
+.daysHeader {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  width: 100%;
+}
+
+.daysHeader h2 {
+  text-align: center;
+  background: var(--fifthly);
+}
+
+.calenderContainer {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  width: 100%;
+  height: 100%;
+}
+
+.calendarBox {
+  padding: var(--space);
+  background: var(--sixthly);
+  border: var(--border) solid var(--fifthly);
+}
+
+.calendarBoxToday {
+  background: #978439 !important;
+}
+
+.calendarDayHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--space) / 2);
+}
+
+.calendarWeekday {
+  color: var(--primary);
+  font-family: BoucherieBlockBold;
+  font-size: var(--type-h1);
+  line-height: 1;
+}
+
+.calendarStatus {
+  grid-column: 1 / -1;
+  padding: var(--space);
+  color: var(--thirdly);
+  text-align: center;
+}
+
+.dayEvent {
+  list-style-type: circle;
+  background: var(--fifthly);
+  border-radius: var(--space);
+  padding: calc(var(--space) / 2);
+  margin-bottom: var(--space);
+}
+
+.calendarHeaderBlock {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.calendarHeaderBlockEnd {
+  align-items: end;
+}
+
+.calendarHeaderBlockStart {
+  align-items: start;
+}

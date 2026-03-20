@@ -1,6 +1,61 @@
 import { useState, useEffect } from 'react';
 import "./App.css";
-import "./index.css"
+import "./styleguide.css"
+
+const CHMEETINGS_CHURCH_ID = '4895C97227BEBCDF';
+
+const formatDateParam = (value) => value.toISOString().slice(0, 10);
+
+const buildEventsUrl = (date) => {
+    const rangeStart = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+    const rangeEnd = new Date(date.getFullYear(), date.getMonth(), date.getDate() + 1);
+
+    return `/api/chmeetings/Public/Calendar/Events?isPublicPage=true&chId=${CHMEETINGS_CHURCH_ID}&calendars=&start=${formatDateParam(rangeStart)}&end=${formatDateParam(rangeEnd)}`;
+};
+
+const extractCollection = (payload) => {
+    if (Array.isArray(payload)) return payload;
+    if (Array.isArray(payload?.Data)) return payload.Data;
+    if (Array.isArray(payload?.events)) return payload.events;
+    if (Array.isArray(payload?.data)) return payload.data;
+    if (Array.isArray(payload?.result)) return payload.result;
+    return [];
+};
+
+const normalizeEntry = (item) => {
+    const title = item.Title || item.title || item.name || item.eventName || item.subject || item.calendarName;
+    const startValue = item.Start || item.start || item.startDate || item.start_date || item.fromDate || item.date;
+    const endValue = item.End || item.end || item.endDate || item.end_date || item.toDate || item.date;
+
+    if (!title || !startValue) {
+        return null;
+    }
+
+    const start = new Date(startValue);
+    const end = endValue ? new Date(endValue) : new Date(startValue);
+
+    if (Number.isNaN(start.getTime())) {
+        return null;
+    }
+
+    return {
+        id: item.Id || item.TaskId || `${title}-${startValue}`,
+        title,
+        start,
+        end: Number.isNaN(end.getTime()) ? start : end,
+    };
+};
+
+const formatDateForDisplay = (dateObj) => {
+    let hours = dateObj.getHours().toString().padStart(2, '0');
+    let minutes = dateObj.getMinutes().toString().padStart(2, '0');
+
+    let ampm = hours >= 12 ? 'PM' : 'AM';
+    hours = hours % 12;
+    hours = hours ? hours : 12;
+
+    return `${hours}:${minutes} ${ampm}`;
+};
 
 export const Cross = (props) => {
     return (
@@ -23,39 +78,24 @@ export const Termtab = (props) => {
 }
 
 export function EventTab(props) {
+    return (
+        <div className="eventTab" style={props.style}>
+            <Cross fill={props.color} />
+            <span>
+                <h2 style={{ color: props.color }}>{props.title}</h2>
+                <p style={{ color: props.color }}>{props.time}</p>
+                {props.description && (
+                    <p style={{ color: props.color }}>{props.description}</p>
+                )}
+            </span>
+        </div>
+    );
+}
+
+export function TodaysEventsTab(props) {
     const [events, setEvents] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
-
-    let dateObject = new Date();
-    let dayOfWeek = dateObject.getDay();
-    let dayString;
-
-    switch (dayOfWeek) {
-        case 0:
-            dayString = "Sunday";
-            break;
-        case 1:
-            dayString = "Monday";
-            break;
-        case 2:
-            dayString = "Tuesday";
-            break;
-        case 3:
-            dayString = "Wednesday";
-            break;
-        case 4:
-            dayString = "Thursday";
-            break;
-        case 5:
-            dayString = "Friday";
-            break;
-        case 6:
-            dayString = "Saturday";
-            break;
-        default:
-            dayString = "";
-    }
 
     useEffect(() => {
         fetchEvents();
@@ -64,18 +104,23 @@ export function EventTab(props) {
     const fetchEvents = async () => {
         try {
             setLoading(true);
-
-            const response = await fetch('http://localhost:4000/calender');
+            const today = new Date();
+            const response = await fetch(buildEventsUrl(today));
 
             if (!response.ok) {
                 throw new Error(`HTTP error! status: ${response.status}`);
             }
 
             const data = await response.json();
-
-            let todaysEvents = data.filter((event) => {
-                return event.day === dayString;
-            })
+            const todaysEvents = extractCollection(data)
+                .map(normalizeEntry)
+                .filter(Boolean)
+                .filter((event) => (
+                    event.start.getFullYear() === today.getFullYear() &&
+                    event.start.getMonth() === today.getMonth() &&
+                    event.start.getDate() === today.getDate()
+                ))
+                .sort((a, b) => a.start - b.start);
 
             setEvents(todaysEvents);
             setError(null);
@@ -88,36 +133,31 @@ export function EventTab(props) {
     };
 
     if (loading) {
-        return <h2>Loading events...</h2>
+        return <EventTab color={props.color} title="Loading events..." time="" />;
     }
 
     if (error) {
-        return <div className="eventTab">Error: {error}</div>;
+        return <EventTab color={props.color} title={`Error: ${error}`} time="" />;
     }
 
     if (events.length === 0) {
         return (
-            <div>
-                <h2>No events scheduled for today</h2>
-            </div>
+            <EventTab color={props.color} title="No events scheduled for today" time="" />
         );
     }
 
     return (
         <>
             {events.map((event) => {
-                <div className="eventTab" key={event._id} style={{ marginBottom: '20px' }}>
-                    <Cross fill={props.color} />
-                    <span>
-                        <h2>{event.name}</h2>
-                        <p>{event.time?.start} - {event.time?.end}</p>
-                    </span>
-                </div>
-            })}
-
-            {events.map((event) => {
-                if (event.day === "Thursday") {
-                }
+                return (
+                    <EventTab
+                        key={event.id}
+                        color={props.color}
+                        title={event.title}
+                        time={formatDateForDisplay(event.start)}
+                        style={{ marginBottom: '20px' }}
+                    />
+                );
             })}
         </>
     )
@@ -126,7 +166,8 @@ export function EventTab(props) {
 export default function init() {
     return (
         <>
-            <EventTab color="" />
+            <TodaysEventsTab color="" />
+            <EventTab color="" title="" time="" />
             <Termtab term="" definition="" color="" />
         </>
     );

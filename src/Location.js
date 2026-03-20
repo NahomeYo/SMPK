@@ -1,10 +1,11 @@
-import { Header, Title, IconHeader } from './designKit/Navbar.js';
+import { Header, Title, IconHeader } from './designKit/icons.js';
 import { useEffect } from 'react';
 import Phone from './img/callSvg.svg';
 import Mail from './img/mailSvg.svg';
 import Address from './img/locationSvg.svg';
 import './App.css';
-import './index.css';
+import './styleguide.css';
+import './Location.css';
 
 export const Location = (props) => {
     useEffect(() => {
@@ -43,18 +44,17 @@ export const Location = (props) => {
     return (
         <article className="article" style={{ paddingTop: props.height }} >
             <Header textColor="var(--sixthly)" title="Location" color="var(--sixthly)" />
-            <span style={{ display: 'flex', width: '100%', height: '100%', gap: 'var(--space)', position: 'relative', alignItems: 'start' }}>
+            <span className="locationContent" style={{ padding: 'var(--paddingSides)' }}>
                 <iframe
                     src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2680.1395074274856!2d-122.14775068829961!3d47.79813137461208!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5490092cbcb21def%3A0xfefd1461ba589f76!2s21910%20WA-9%2C%20Woodinville%2C%20WA%2098072!5e0!3m2!1sen!2sus!4v1749763780543!5m2!1sen!2sus"
                     className="mapFrame"
-                    style={{ border: 0, margin: 0 }}
                     allowFullScreen
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
                     title="Google Map"
                 ></iframe>
-                <div className="lengthyTab" style={{ height: 'min-content' }}>
-                    <span className="addressSection" style={{ display: 'grid', gridTemplateColumns: 'auto', gap: 'var(--space)' }}>
+                <div className="lengthyTab locationCard">
+                    <span className="addressSection">
                         <Title service="Address" time="" crossFill="var(--thirdly)" h2Color="var(--thirdly)" />
                         <IconHeader imgSrc={Phone} header="+1 (425) 444 7844" link="tel: +14254447844" textColor="var(--thirdly)" />
                         <IconHeader imgSrc={Mail} header="info@smpkchurch.com" link="mailto:info@smpkchurch.com" textColor="var(--thirdly)" />

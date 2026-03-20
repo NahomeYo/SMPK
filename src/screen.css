@@ -1,0 +1,105 @@
+html {
+  font-size: clamp(30px, 40px, 50px);
+  -webkit-text-size-adjust: 100%;
+}
+
+@media screen and (max-width: 90rem) {
+  html {
+    font-size: clamp(24px, 28px, 30px);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .homePage>.homeSectionSurface {
+    margin: 0;
+    padding: 0;
+  }
+
+  .todaysDateCard {
+    width: 50%;
+    max-width: 100%;
+    padding: 0;
+    margin: 0;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    box-sizing: border-box;
+  }
+
+  .todaysDateCard * {
+    width: 100%;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+    transform: translateX(0px);
+  }
+
+  .homeDateWrap {
+    position: relative;
+    overflow: hidden;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .homeCalendarImage {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .daysHeader {
+    display: none;
+  }
+
+  .calenderContainer {
+    display: flex !important;
+    flex-direction: column;
+    grid-template-columns: none;
+    grid-template-rows: none;
+  }
+
+  .calendarBox {
+    display: flex;
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  .calendarBoxEmpty {
+    display: none;
+  }
+
+  .calendarDayHeader {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space);
+    min-width: 5rem;
+  }
+
+  .calendarWeekday {
+    display: inline-flex;
+  }
+
+  .eventList {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space);
+    width: 100%;
+  }
+
+  .lengthyTabOutline img {
+    width: 3rem !important;
+    height: 3rem !important;
+  }
+}
+
+@media screen and (max-width: 1000px) and (min-width: 465px) {
+  .navGroup {
+    flex-direction: column;
+  }
+}
+
+@media screen and (max-width: 464px) {
+  .navGroup {
+    flex-direction: column;
+  }
+}

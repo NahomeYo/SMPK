@@ -1,0 +1,16 @@
+.liveVideo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space);
+  position: relative;
+  width: 100%;
+}
+
+.liveVideoStatus {
+  border-radius: var(--border);
+  position: relative;
+}
+
+.liveVideoStatus h2 {
+  text-align: center;
+}

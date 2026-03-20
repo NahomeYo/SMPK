@@ -10,6 +10,10 @@ import { Gallery } from './Gallery.js';
 import { Footer } from './Footer.js';
 import { useEffect, useState } from 'react';
 
+function Page({ children }) {
+  return <div className="page">{children}</div>;
+}
+
 function App() {
   const [navHeight, setNavHeight] = useState(null);
 
@@ -30,15 +34,15 @@ function App() {
       </div>
 
       <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/Ministries" element={<Ministries height={navHeight} />} />
-        <Route path="/Calendar" element={<Calendar height={navHeight} />} />
-        <Route path="/LiveStream" element={<LiveStream height={navHeight} />} />
-        <Route path="/COC" element={<COC height={navHeight} />} />
-        <Route path="/PT" element={<Pope height={navHeight} />} />
-        <Route path="/Saints" element={<Saints height={navHeight} />} />
-        <Route path="/Location" element={<Location height={navHeight} />} />
-        <Route path="/Gallery" element={<Gallery height={navHeight} />} />
+        <Route path="/" element={<Page><Home /></Page>} />
+        <Route path="/Ministries" element={<Page><Ministries height={navHeight} /></Page>} />
+        <Route path="/Calendar" element={<Page><Calendar height={navHeight} /></Page>} />
+        <Route path="/LiveStream" element={<Page><LiveStream height={navHeight} /></Page>} />
+        <Route path="/COC" element={<Page><COC height={navHeight} /></Page>} />
+        <Route path="/PT" element={<Page><Pope height={navHeight} /></Page>} />
+        <Route path="/Saints" element={<Page><Saints height={navHeight} /></Page>} />
+        <Route path="/Location" element={<Page><Location height={navHeight} /></Page>} />
+        <Route path="/Gallery" element={<Page><Gallery height={navHeight} /></Page>} />
       </Routes>
       <Footer />
     </div>

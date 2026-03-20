@@ -1,0 +1,469 @@
+.timeline span {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+}
+
+.timeline span:nth-of-type(1) {
+  border-right: 20px solid var(--fifthly);
+  border-radius: 20px;
+}
+
+.timeline span li li {
+  position: relative;
+  overflow: hidden;
+  background: var(--primary);
+  margin: 0;
+}
+
+.timeline span li ol {
+  width: 2rem;
+  height: 10px;
+  background: var(--fifthly);
+}
+
+.timeline span li {
+  display: flex;
+  align-items: center;
+  overflow: visible;
+  width: 100%;
+  position: relative;
+  justify-content: space-between;
+  padding: 0;
+}
+
+.timeline span li li .titleContainer {
+  background: var(--fifthly);
+  padding: 1rem;
+  width: 100%;
+  height: min-content;
+}
+
+.timeline span .rightSlot::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translate(-45px, -50%);
+  width: 60px;
+  height: 60px;
+  z-index: 2;
+  border-radius: 100%;
+  background: var(--thirdly);
+  border: 5px solid var(--fifthly);
+}
+
+.timeline span .leftSlot::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translate(45px, -50%);
+  width: 60px;
+  height: 60px;
+  z-index: 2;
+  border-radius: 100%;
+  background: var(--thirdly);
+  border: 5px solid var(--fifthly);
+}
+
+.timeline span ul {
+  height: 5rem;
+  margin: 0;
+}
+
+#Map {
+  fill: #F8E79F;
+}
+
+.st1 {
+  fill: #A08A2C;
+}
+
+.st2 {
+  fill: none;
+}
+
+.st3 {
+  font-family: 'BoucherieBlock-Bold';
+}
+
+.st4 {
+  font-size: var(--type-small);
+}
+
+.mapContainer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+.Wings {
+  transform: translateX(180px) translateY(-130px);
+}
+
+.StMarkIcon {
+  position: absolute;
+  width: 100%;
+  height: 180%;
+  top: -30%;
+}
+
+.creed::first-letter,
+.introduction::first-letter {
+  float: left;
+  font-size: var(--type-display);
+  line-height: 1;
+  margin-right: calc(var(--space) / 2);
+  font-family: BoucherieBlockBold;
+}
+
+.trinityExplain p:nth-of-type(1)::first-letter {
+  float: left;
+  font-size: var(--type-h1);
+  line-height: 1;
+  margin-right: 0.02rem;
+  font-family: BoucherieBlockBold;
+}
+
+.bottom {
+  z-index: 2;
+}
+
+.trinitySection {
+  width: calc(100% + 20vw);
+  background: var(--primary);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space);
+  z-index: 1;
+  min-height: min-content;
+  margin-left: -10vw;
+  margin-right: -10vw;
+}
+
+.trinitySectionContent {
+  width: 100%;
+  padding: var(--paddingSides);
+  position: relative;
+  z-index: 2;
+  box-sizing: border-box;
+}
+
+.trinityExplain {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+  margin-bottom: var(--space);
+  width: 100%;
+}
+
+.trinityIntro {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  width: 100%;
+}
+
+.trinityStack {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  width: 100%;
+}
+
+.trinityAnd {
+  white-space: wrap;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+}
+
+.trinityVisual {
+  position: relative;
+  width: 100%;
+}
+
+.trinityConclusion {
+  width: 100%;
+}
+
+.trinityConclusionCompact {
+  width: 50%;
+}
+
+.doo > img {
+  z-index: 0;
+}
+
+.introduction b {
+  color: var(--fifthly);
+}
+
+.introduction {
+  color: var(--fifthly);
+}
+
+.saintsContent {
+  width: 100%;
+}
+
+.saintsHero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 0.75fr);
+  position: relative;
+  align-items: start;
+  gap: var(--space);
+  width: 100%;
+}
+
+.saintsHeroEqual {
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 1fr);
+}
+
+.saintsCopy {
+  min-width: 0;
+}
+
+.saintsTextStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space);
+}
+
+.saintsImageFrame {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+.saintsImageFramePope {
+  align-items: center;
+}
+
+.saintsImage {
+  display: block;
+  max-width: 100%;
+  width: min(100%, 24rem);
+  height: auto;
+  margin: 0;
+  object-fit: contain;
+}
+
+.saintsImageMina {
+  position: relative;
+}
+
+.saintsImagePope {
+  position: relative;
+}
+
+.trinity > div {
+  gap: var(--space);
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.trinity div t {
+  letter-spacing: 0.1rem;
+  text-align: start;
+}
+
+.trinity div h1 {
+  text-align: start;
+}
+
+.formattedArticle {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  padding: var(--paddingSides);
+  height: min-content;
+  justify-content: start;
+  gap: var(--space);
+}
+
+.eventItem {
+  border: 1px solid #ccc;
+  padding: 1rem;
+  margin: 0.5rem 0;
+  background: white;
+}
+
+.lengthyTabOutline {
+  list-style: none;
+  background: none;
+  border: 5px solid var(--sixthly);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  z-index: 1;
+  padding: 0 0 0.75rem 0;
+  margin: 0;
+  clip-path: polygon(1rem 0%,
+      calc(100% - 1rem) 0%,
+      calc(100% - 1rem) 1rem,
+      100% 1rem,
+      100% calc(100% - 1rem),
+      calc(100% - 1rem) calc(100% - 1rem),
+      calc(100% - 1rem) 100%,
+      1rem 100%,
+      1rem calc(100% - 1rem),
+      0% calc(100% - 1rem),
+      0% 1rem,
+      1rem 1rem);
+}
+
+.lengthyTabOutline::after {
+  content: url('./img/cross.svg');
+  display: inline-flex;
+  justify-content: center;
+  background: var(--sixthly);
+  bottom: 0;
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1rem;
+}
+
+.lengthyTabOutline * {
+  color: var(--sixthly);
+}
+
+.trinitySvg {
+  position: absolute;
+  mix-blend-mode: darken;
+  opacity: 60%;
+  width: 100%;
+  height: 100%;
+  right: 0;
+  top: 0;
+}
+
+.water {
+  fill: var(--fifthly);
+  stroke: none;
+  stroke-width: calc(var(--border) / 2.5);
+  opacity: 0;
+}
+
+.slideLeftAnim {
+  animation: slideLeft 1.5s cubic-bezier(0.785, 0.135, 0.15, 0.86) forwards;
+  opacity: 1;
+}
+
+.slideRightAnim {
+  animation: slideRight 1.5s cubic-bezier(0.785, 0.135, 0.15, 0.86) forwards;
+  opacity: 1;
+}
+
+#hand,
+#Jesus,
+#dove {
+  transform: translateY(0px);
+  opacity: 0;
+}
+
+.popUpAnim {
+  animation: popUp 1s var(--motion) forwards;
+}
+
+@keyframes popUp {
+  from {
+    transform: translateY(500px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0px);
+    opacity: 1;
+  }
+}
+
+@keyframes slideLeft {
+  from {
+    transform: translateX(-25vw);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0px);
+    opacity: 1;
+  }
+}
+
+@keyframes slideRight {
+  from {
+    transform: translateX(25vw);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0px);
+    opacity: 1;
+  }
+}
+
+.figures {
+  width: 100%;
+  height: 100%;
+}
+
+.figures div {
+  margin: 0;
+  padding: 0;
+  z-index: 2;
+}
+
+.bunWipe {
+  animation: swipeBun 0.5s ease-in forwards;
+}
+
+.aftermath {
+  opacity: 0;
+  transform: translateX(900px);
+}
+
+@keyframes swipeBun {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  to {
+    transform: translateX(900px);
+    opacity: 0;
+  }
+}
+
+.bunComeBack {
+  animation: swipeBunRight 1s var(--motion) forwards;
+}
+
+@keyframes swipeBunRight {
+  from {
+    transform: translateX(300px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}

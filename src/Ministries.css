@@ -1,0 +1,92 @@
+.ministriesButtons {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--space);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.ministriesList {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: var(--space);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.ministryCard {
+  flex: 0 1 auto;
+  max-width: 100%;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space);
+  box-sizing: border-box;
+  opacity: 0;
+  width: 0;
+  overflow: hidden;
+  transition:
+    opacity 1s var(--motion),
+    width 1s var(--motion);
+}
+
+.ministryCard.isVisible {
+  opacity: 1;
+  width: 100%;
+}
+
+.ministryCard.isVisible .eventTab {
+  border-left-width: calc(var(--borderStroke) * 7);
+  width: 100%;
+}
+
+.ministryCard > .eventTab {
+  flex: 1 1 auto;
+  width: 0;
+  margin: 0;
+  border-color: var(--fifthly);
+  border-width: calc(var(--borderStroke)) calc(var(--borderStroke)) calc(var(--borderStroke) * 2.5) 0;
+  border-left-width: 0;
+  box-shadow: none;
+  background: linear-gradient(91deg, rgba(112, 100, 68, 0.28) 0%, rgba(194, 171, 77, 0.95) 52%, rgba(194, 171, 77, 0) 100%);
+  overflow: hidden;
+  transition:
+    width 0.45s var(--motion),
+    border-left-width 0.45s var(--motion);
+}
+
+.ministryCardMedia {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ministryCardImage {
+  width: clamp(4rem, 10vw, 7rem);
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.ministryCardBody {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space) / 2);
+  min-width: 0;
+  width: 100%;
+}
+
+.ministryCardBody .titleContainer {
+  width: 100%;
+}
+
+.ministryCardBody h2,
+.ministryCardBody p {
+  color: var(--sixthly);
+}
+
+.ministryCardDescription {
+  color: var(--fifthly);
+}

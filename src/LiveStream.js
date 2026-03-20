@@ -1,9 +1,10 @@
 import './App.css';
-import './index.css';
+import './styleguide.css';
+import './LiveStream.css';
 import ReactPlayer from 'react-player';
 import React from 'react';
 import { useEffect, useState } from 'react';
-import { Header } from './designKit/Navbar.js';
+import { Header } from './designKit/icons.js';
 
 export function LiveStream(props) {
     const [video, setVideo] = useState(null);
@@ -48,11 +49,11 @@ export function LiveStream(props) {
 
     const LiveVideo = () => {
         return (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space)', position: 'relative', width: "100%" }}>
+            <div className="liveVideo">
                 {video ?
                     <>
-                        <div style={{ borderRadius: 'var(--border)', position: 'relative' }}>
-                            <h2 style={{ textAlign: 'center' }}>Live now!</h2>
+                        <div className="liveVideoStatus">
+                            <h2>Live now!</h2>
                         </div>
 
                         <ReactPlayer

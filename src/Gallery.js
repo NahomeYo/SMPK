@@ -1,6 +1,7 @@
 import './App.css';
-import './index.css';
-import { Header } from './designKit/Navbar.js';
+import './styleguide.css';
+import './Gallery.css';
+import { Header } from './designKit/icons.js';
 import { useState, useEffect } from 'react';
 import Folder from './img/folder.png';
 
@@ -134,7 +135,7 @@ export function HomeDisplay() {
     }, [folders]);
 
     return (
-        <div className="landingPagePhotos" style={{ position: "relative", width: "100vw", height: "100vh" }}>
+        <div className="landingPagePhotos">
             {folderContent.length > 0 && (
                 <>
                     {folderContent.map((f) => (
@@ -143,7 +144,6 @@ export function HomeDisplay() {
                             className='slideImg'
                             src={getDirectImageUrl(f.id)}
                             alt={f.name}
-                            style={{ position: "absolute", width: "100%", height: "100%", objectFit: "cover" }}
                         />
                     ))}
                 </>

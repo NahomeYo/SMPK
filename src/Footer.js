@@ -1,7 +1,8 @@
 import './App.css';
-import './index.css';
+import './styleguide.css';
+import './Footer.css';
 import Outline from "./img/outline_logo.png";
-import { Header, Facebook, Whatsapp, Youtube } from './designKit/Navbar.js';
+import { Header, Facebook, Whatsapp, Youtube } from './designKit/icons.js';
 import { Link } from 'react-router-dom';
 import PK from './img/popeKyrillos.png';
 import SM from './img/stMina.png';
@@ -12,7 +13,7 @@ export function Footer() {
             <Header textColor="var(--sixthly)" title="" color="var(--sixthly)" />
 
             <span>
-                <img src={Outline} class="outline" alt="outlineLogo" />
+                <img src={Outline} className="outline" alt="outlineLogo" />
 
                 <ol>
                     <h2>Our Parish</h2>

@@ -1,8 +1,9 @@
 import "./App.css";
-import "./index.css";
+import "./styleguide.css";
+import "./Faith.css";
 import "./img/shapes.css";
 import { useEffect, useState, useCallback } from 'react';
-import { Header, Title, Cross } from './designKit/Navbar.js';
+import { Header, Title, Cross } from './designKit/icons.js';
 import { Termtab } from './fetchData.js';
 import pope from './img/pope.jpg';
 import PK from './img/popeKyrillos.png';
@@ -13,14 +14,14 @@ import { HolyTrinity } from "./img/HolyTrinity.js";
 export const Saints = (props) => {
     return (
         <>
-            <article className="article" style={{ paddingTop: props.height, width: 'var(--pageWidth)', margin: "var(--paddingSides)" }} >
+            <article className="article" style={{ paddingTop: props.height }} >
                 <Header textColor="var(--sixthly)" title="Our Saints" color="var(--sixthly)" />
 
-                <span style={{ gridTemplateRows: 'repeat(2, auto)' }}>
-                    <span style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', position: "relative" }}>
-                        <div>
-                            <Title service="Saint Mina" time="The Wonderworker" crossFill="var(--sixthly)" h2Color="var(--sixthly)" textSize="1.25rem" />
-                            <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space)' }}>
+                <span className="saintsContent" style={{ gridTemplateRows: 'repeat(2, auto)', padding: 'var(--paddingSides)' }}>
+                    <span className="saintsHero">
+                        <div className="saintsCopy">
+                            <Title service="Saint Mina" time="The Wonderworker" crossFill="var(--sixthly)" h2Color="var(--sixthly)" textSize="var(--type-h1)" />
+                            <div className="saintsTextStack">
                                 <p className="introduction">St. Mina was born in Egypt, in the city of Niceous, to good Christian parents. The mother who could not have children would pray in front of St. Mary's icon, tearfully asking to be blessed with a child. Once while she was praying this prayer, she heard an "Amen". Thus when she finally had a son, she named him "Mina".
                                     St. Mina's father, Audexios, held an important position in the Roman Empire. When he died Mina was but fourteen years old. St. Mina then joined the army, and was given a very high position due to his father's prominence. St. Mina was sent by the army to Algeria to serve his country.
                                     Strongly desiring to serve God rather than his country, he resigned from the army after three short years and devoted his entire life to the Lord Jesus Christ.</p>
@@ -30,27 +31,27 @@ export const Saints = (props) => {
                             </div>
                         </div>
 
-                        <div style={{ position: 'relative', display: "flex", alignItems: "start", justifyContent: "center" }}>
-                            <img src={SM} style={{ position: 'relative', padding: 0, margin: 0, height: "min-content" }} alt="stMina" />
+                        <div className="saintsImageFrame">
+                            <img className="saintsImage saintsImageMina" src={SM} alt="stMina" />
                         </div>
                     </span>
 
                     <p className="introduction">Several years after his burial, shepherds were tending their sheep at this location and a very sick little lamb fell to the ground. The shepherds were astonished that the sickly little lamb after falling on this particular spot raised itself completely cured. The story quickly spread throughout the countryside and many sick people came to the spot where the small lamb was cured. Just simply lying on this spot cured many.</p>
                 </span>
 
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space)' }}>
-                    <Title service="Pope Saint Kyrillos VI (Cyril VI)" time="116th Pope of Alexandria" crossFill="var(--sixthly)" h2Color="var(--sixthly)" textSize="1.25rem" />
+                <div className="saintsContent saintsPopeSection" style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space)', padding: 'var(--paddingSides)' }}>
+                    <Title service="Pope Saint Kyrillos VI (Cyril VI)" time="116th Pope of Alexandria" crossFill="var(--sixthly)" h2Color="var(--sixthly)" textSize="var(--type-h1)" />
 
-                    <span style={{ display: 'grid', gridTemplateColumns: '1fr 1fr' }}>
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space)' }}>
+                    <span className="saintsHero saintsHeroEqual">
+                        <div className="saintsCopy">
                             <p className='introduction'>Pope Kyrillos the 6th was born on August 2nd, 1902 – named Azer Youssef Atta to a God – loving family rooted in prayer and service in Damanhour, Egypt.  At a very young age, Azer was attracted to the beauty of holiness and solitude.  It was said that he had the majority of the Gospel of St. John memorized at a very early age in which he would happily recite the beautiful verses to his teachers and classmates, who ended up picking them up themselves.
                                 When Azer was only about 7 years of age, his mother Esther, passed away.  And she gave him a very interesting gift before her passing.  That gift was an introduction to <q>St. Mina the Martyr & Wonderworker.</q></p>
                             <p className="introduction">Azer continued in the love of God and was called to the monastic life in 1927 at the Baramous Monastery where he was ordained with the name Fr. Mina El-Baramousy.   Interestingly, the name Mina that he was named after was not the same St. Mina the Martyr and Wonderworker that he loved.  He was named after St. Mina the monk.  But we can only help to realize that the name Mina was chasing after him.  Fr. Mina El-Baramousy continued to grow strong in spirit and God gave him a multitude of talents in which the most popular of them are the gift of performing miracles. He is not considered a saint because of this God-given talent but, he is a saint because of his level of holiness and his great love for God. In his life, his virtues that gave him the ability of carrying out miracles by the name of God, was his life of prayer. </p>
                             <p className="introduction"> In 1944, while Fr. Mina was considered an urban monk living in St. Mina’s church in Old Cairo in which he built, he was appointed as the Head of the monastery of St. Samuel the Confessor.  During this time, students would come to him to get his spiritual guidance.  Among the students were known people such as the future Pope Shenouda III, the future Fr. Matthew the Poor, the future Bishop Domadios of Giza, and the future Bishop Athanasius of Beni-Seuf, who were all vitally important in the Sunday School Movement which would prove to be instrumental in the revitalization of the Coptic Orthodox Church. </p>
                         </div>
 
-                        <div style={{ position: 'relative' }}>
-                            <img src={PK} style={{ position: 'absolute', top: '50%', left: '50%', transform: "translate(-50%, -50%)", padding: 0, margin: 0 }} alt="stMina" />
+                        <div className="saintsImageFrame saintsImageFramePope">
+                            <img className="saintsImage saintsImagePope" src={PK} alt="popeKyrillos" />
                         </div>
                     </span>
 
@@ -235,7 +236,7 @@ export const COC = (props) => {
                             para.textContent = boxDescription;
                             title.style.color = "var(--thirdly)";
                             title.style.whiteSpace = "nowrap";
-                            para.style.color = "var(--secondary)";
+                            para.style.color = "var(--primary)";
 
                             title.style.zIndex = "2";
                             para.style.zIndex = "2";
@@ -386,7 +387,7 @@ And in one holy, catholic and apostolic church. We confess one baptism for the r
     const leftTimeSlot = (cardInfo) => {
         return (
             <li className="leftSlot" style={{ overflow: 'visible', position: 'relative', display: 'flex', flexDirection: 'row' }}>
-                <li style={{ display: 'flex', flexDirection: 'row', flexWrap: 'none', background: 'var(--secondary)', border: 'var(--border) solid var(--fifthly)', borderRadius: "4rem 0rem 0rem 4rem", height: 'min-content' }}>
+                <li style={{ display: 'flex', flexDirection: 'row', flexWrap: 'none', background: 'var(--primary)', border: 'var(--border) solid var(--fifthly)', borderRadius: "4rem 0rem 0rem 4rem", height: 'min-content' }}>
                     {cardInfo}
                 </li>
                 <ol></ol>
@@ -398,7 +399,7 @@ And in one holy, catholic and apostolic church. We confess one baptism for the r
         return (
             <li className="rightSlot" style={{ overflow: 'visible', position: 'relative', display: 'flex', flexDirection: 'row', width: "100%" }}>
                 <ol></ol>
-                <li style={{ display: 'flex', flexDirection: 'row', flexWrap: 'none', background: 'var(--secondary)', border: 'var(--border) solid var(--fifthly)', borderRadius: "0 4rem 4rem 0", height: 'min-content' }}>
+                <li style={{ display: 'flex', flexDirection: 'row', flexWrap: 'none', background: 'var(--primary)', border: 'var(--border) solid var(--fifthly)', borderRadius: "0 4rem 4rem 0", height: 'min-content' }}>
                     {cardInfo}
                 </li>
             </li>
@@ -407,12 +408,12 @@ And in one holy, catholic and apostolic church. We confess one baptism for the r
 
     return (
         <>
-            <article className="article" style={{ paddingTop: props.height, width: "100vw", margin: 0 }} >
-                <span style={{ display: "flex", justifyContent: "center", alignContent: "center", height: 'min-content', gap: 'var(--space)', flexDirection: "column", margin: 0 }}>
+            <article className="article" style={{ paddingTop: props.height }} >
+                <span style={{ display: "flex", justifyContent: "center", alignContent: "center", height: 'min-content', gap: 'var(--space)', flexDirection: "column", padding: 'var(--paddingSides)' }}>
                     <Header textColor="var(--sixthly)" title="The Coptic Orthodox Church" color="var(--sixthly)" />
 
                     {resize === 2 ?
-                        <span style={{ listStyle: 'none', display: 'grid', gridTemplateRows: '1fr auto', width: 'var(--pageWidth)', padding: 'var(--paddingSides)', marginBottom: 'var(--space)', gap: 'var(--space)' }}>
+                        <span style={{ listStyle: 'none', display: 'grid', gridTemplateRows: '1fr auto', width: '100%', gap: 'var(--space)' }}>
                             <li style={{ display: 'grid', gridTemplateColumns: '1fr 1.25fr' }}>
                                 <li style={{ position: 'relative' }}>
                                     <Title service="Introduction" time={<p className="creed" style={{ color: 'var(--fifthly)', textAlign: 'justify', textJustify: 'inter-word' }}>The Coptic Church was established in the name of the Lord <b style={{ color: 'var(--sixthly)', fontWeight: 'bolder' }} >Jesus Christ</b> by <b style={{ color: 'var(--sixthly)', fontWeight: 'bolder' }}>St. Mark the Evangelist</b> in the city of Alexandria around 43 A.D. The church adheres to the Nicene Creed.</p>} crossFill="var(--fifthly)" h2Color="var(--fifthly)" textSize="" />
@@ -422,12 +423,12 @@ And in one holy, catholic and apostolic church. We confess one baptism for the r
                                 </li>
                             </li>
 
-                            <p style={{ color: 'var(--fifthly)', textAlign: 'justify', textJustify: 'inter-word', marginLeft: '50px', background: 'linear-gradient(0deg,rgba(248, 231, 159, 1) 0%, rgba(248, 231, 159, 1) 79%, rgba(248, 231, 159, 0) 99%)', zIndex: 10 }}>St. Athanasius (296-373 A.D.), the twentieth Pope of the Coptic Church effectively defended the Doctrine of the Lord Jesus Christ’s Divinity at the Council of Nicea in 325 A.D. His affirmation of the doctrine earned him the title; “Father of Orthodoxy” and St. Athanasius “the Apostolic</p>
+                            <p style={{ color: 'var(--fifthly)', textAlign: 'justify', textJustify: 'inter-word', background: 'linear-gradient(0deg,rgba(248, 231, 159, 1) 0%, rgba(248, 231, 159, 1) 79%, rgba(248, 231, 159, 0) 99%)', zIndex: 10 }}>St. Athanasius (296-373 A.D.), the twentieth Pope of the Coptic Church effectively defended the Doctrine of the Lord Jesus Christ’s Divinity at the Council of Nicea in 325 A.D. His affirmation of the doctrine earned him the title; “Father of Orthodoxy” and St. Athanasius “the Apostolic</p>
                         </span>
 
                         :
 
-                        <span style={{ listStyle: 'none', display: 'grid', gridTemplateRows: '1fr', gridTemplateColumns: '1fr 1.25fr', width: 'var(--pageWidth)', padding: 'var(--paddingSides)', marginBottom: 'var(--space)' }}>
+                        <span style={{ listStyle: 'none', display: 'grid', gridTemplateRows: '1fr', gridTemplateColumns: '1fr 1.25fr', width: '100%' }}>
                             <li style={{ position: 'relative' }}>
                                 <Title service="Introduction" time={<p className="creed" style={{ color: 'var(--fifthly)', textAlign: 'justify', textJustify: 'inter-word' }}>The Coptic Church was established in the name of the Lord <b style={{ color: 'var(--sixthly)', fontWeight: 'bolder' }} >Jesus Christ</b> by <b style={{ color: 'var(--sixthly)', fontWeight: 'bolder' }}>St. Mark the Evangelist</b> in the city of Alexandria around 43 A.D. The church adheres to the Nicene Creed. St. Athanasius (296-373 A.D.), the twentieth Pope of the Coptic Church effectively defended the Doctrine of the Lord Jesus Christ’s Divinity at the Council of Nicea in 325 A.D. His affirmation of the doctrine earned him the title; “Father of Orthodoxy” and St. Athanasius “the Apostolic</p>} crossFill="var(--fifthly)" h2Color="var(--fifthly)" textSize="" />
                             </li>
@@ -437,40 +438,40 @@ And in one holy, catholic and apostolic church. We confess one baptism for the r
                         </span>
                     }
 
-                    <div className='doo' style={{ background: 'var(--secondary)', position: 'relative', overflow: 'hidden', display: 'flex', flexDirection: 'column', gap: 'var(--space)', zIndex: 1, height: 'min-content', width: "var(--pageWidth)", padding: "var(--paddingSides)" }}>
+                    <section className="trinitySection">
                         <Header title="The Holy Trinity" color="var(--thirdly)" />
 
-                        <div style={{ position: 'relative', zIndex: '2' }}>
-                            <div className="trinityExplain" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', position: 'relative', marginBottom: 'var(--space)' }}>
-                                <div style={{ display: 'flex', flexDirection: 'column', position: 'relative' }}>
+                        <div className="trinitySectionContent">
+                            <div className="trinityExplain">
+                                <div className="trinityIntro">
                                     <p>The Coptic Orthodox Church believes in the Holy Trinity:</p>
 
-                                    <span className="trinity" style={{ display: 'flex', flexDirection: 'column', alignItems: 'start' }}>
+                                    <span className="trinity trinityStack">
                                         <div><h1>the</h1><t>Father</t></div>
                                         <div><h1>the</h1><t>Son,</t></div>
                                         <div>
-                                            <div style={{ whiteSpace: 'wrap', display: 'flex', flexDirection: 'column', alignItems: 'start' }}>
+                                            <div className="trinityAnd">
                                                 <b style={{ color: 'var(--thirdly)' }}>and</b>
                                                 <h1>the</h1>
                                             </div>
 
                                             <t style={{ whiteSpace: 'nowrap' }}>Holy Spirit</t></div>
-                                        <i style={{ fontSize: "0.75rem", fontWeight: 'bold', margin: '0', color: 'var(--thirdly)' }}>(being one God)</i>
+                                        <i style={{ fontSize: "var(--type-small)", fontWeight: 'bold', margin: '0', color: 'var(--thirdly)' }}>(being one God)</i>
                                     </span>
                                 </div>
 
-                                <div style={{ position: 'relative' }}>
+                                <div className="trinityVisual">
                                     <>
                                     </>
                                 </div>
                             </div>
-                            <p className='bottom' style={{ width: resize === 2 ? '50%' : "100%" }}>and that our Lord, God and Savior Jesus Christ, the true Son of God, became incarnate, was born of the Virgin Saint Mary, died for us on the Cross that He may grant us Salvation, rose on the third day that He may grant us everlasting life with Him, and ascended to heaven after forty days, sending the Holy Spirit to His disciples as He promised them, on the day of Pentecost.</p>
+                            <p className={`bottom trinityConclusion ${resize === 2 ? 'trinityConclusionCompact' : ''}`}>and that our Lord, God and Savior Jesus Christ, the true Son of God, became incarnate, was born of the Virgin Saint Mary, died for us on the Cross that He may grant us Salvation, rose on the third day that He may grant us everlasting life with Him, and ascended to heaven after forty days, sending the Holy Spirit to His disciples as He promised them, on the day of Pentecost.</p>
                         </div>
 
                         <HolyTrinity />
-                    </div>
+                    </section>
 
-                    <span style={{ listStyle: 'none', height: '100%', display: 'flex', flexDirection: 'column', gap: 'var(--space)', width: "var(--pageWidth)", padding: "var(--paddingSides)" }}>
+                    <span style={{ listStyle: 'none', height: '100%', display: 'flex', flexDirection: 'column', gap: 'var(--space)', width: '100%' }}>
                         <Header textColor="var(--sixthly)" title="Brief History" color="var(--sixthly)" />
                         <div className="timeline" style={{ display: 'flex', position: 'relative' }}>
                             <span>
@@ -481,34 +482,34 @@ And in one holy, catholic and apostolic church. We confess one baptism for the r
 
                                 {(resize === 2) &&
                                     <>
-                                        {leftTimeSlot(<Title crossFill="var(--thirdly)" service={<h1 style={{ color: 'var(--thirdly)', textAlign: 'start' }}>325 A.D.</h1>} time={<p style={{ textAlign: 'start', color: 'var(--secondary)' }}>The Council of Nicea was held to reject the false teaching that Jesus was not entirely God. St. Athanasius of Alexandria defended the truth of Christ's divinity, and the Nicene Creed was written, still used today by the Coptic Church.</p>} />)}
+                                        {leftTimeSlot(<Title crossFill="var(--thirdly)" service={<h1 style={{ color: 'var(--thirdly)', textAlign: 'start' }}>325 A.D.</h1>} time={<p style={{ textAlign: 'start', color: 'var(--primary)' }}>The Council of Nicea was held to reject the false teaching that Jesus was not entirely God. St. Athanasius of Alexandria defended the truth of Christ's divinity, and the Nicene Creed was written, still used today by the Coptic Church.</p>} />)}
                                         <ul></ul>
                                     </>
                                 }
 
-                                {leftTimeSlot(<Title crossFill="var(--thirdly)" service={<h1 style={{ color: 'var(--thirdly)', textAlign: 'start' }}>330 A.D.</h1>} time={<p style={{ textAlign: 'start', color: 'var(--secondary)' }}>Constantinople became the fifth Patriarchal center, joining the unified Christian Church.</p>} />)}
+                                {leftTimeSlot(<Title crossFill="var(--thirdly)" service={<h1 style={{ color: 'var(--thirdly)', textAlign: 'start' }}>330 A.D.</h1>} time={<p style={{ textAlign: 'start', color: 'var(--primary)' }}>Constantinople became the fifth Patriarchal center, joining the unified Christian Church.</p>} />)}
 
                                 <ul></ul>
 
                                 {(resize === 2) &&
                                     <>
-                                        {leftTimeSlot(<Title crossFill="var(--thirdly)" service={<h1 style={{ color: 'var(--thirdly)', textAlign: 'start' }}>381 A.D.</h1>} time={<p style={{ textAlign: 'start', color: 'var(--secondary)' }}>The Council of Constantinople confirmed the Holy Spirit is fully God, completing the Nicene Creed.</p>} />)}
+                                        {leftTimeSlot(<Title crossFill="var(--thirdly)" service={<h1 style={{ color: 'var(--thirdly)', textAlign: 'start' }}>381 A.D.</h1>} time={<p style={{ textAlign: 'start', color: 'var(--primary)' }}>The Council of Constantinople confirmed the Holy Spirit is fully God, completing the Nicene Creed.</p>} />)}
                                         <ul></ul>
                                     </>
                                 }
 
-                                {leftTimeSlot(<Title crossFill="var(--thirdly)" service={<h1 style={{ color: 'var(--thirdly)', textAlign: 'start' }}>431 A.D.</h1>} time={<p style={{ textAlign: 'start', color: 'var(--secondary)' }}>Led by St. Cyril of Alexandria, the Council of Ephesus rejected the teachings of Nestorius and defended the title of Mary as "Mother of God.</p>} />)}
+                                {leftTimeSlot(<Title crossFill="var(--thirdly)" service={<h1 style={{ color: 'var(--thirdly)', textAlign: 'start' }}>431 A.D.</h1>} time={<p style={{ textAlign: 'start', color: 'var(--primary)' }}>Led by St. Cyril of Alexandria, the Council of Ephesus rejected the teachings of Nestorius and defended the title of Mary as "Mother of God.</p>} />)}
 
                                 <ul></ul>
 
                                 {(resize === 2) &&
                                     <>
-                                        {leftTimeSlot(<Title crossFill='var(--thirdly)' service={<h1 style={{ color: 'var(--thirdly)', textAlign: 'start' }}>451 A.D.</h1>} time={<p style={{ textAlign: 'start', color: 'var(--secondary)' }}>At the Council of Chalcedon, a split occurred. Pope Dioscorus of Alexandria rejected a new definition of Christ having "two natures." The Coptic Orthodox Church held to the belief in one united nature of Christ and became a separate branch, now called Oriental Orthodox.</p>} />)}
+                                        {leftTimeSlot(<Title crossFill='var(--thirdly)' service={<h1 style={{ color: 'var(--thirdly)', textAlign: 'start' }}>451 A.D.</h1>} time={<p style={{ textAlign: 'start', color: 'var(--primary)' }}>At the Council of Chalcedon, a split occurred. Pope Dioscorus of Alexandria rejected a new definition of Christ having "two natures." The Coptic Orthodox Church held to the belief in one united nature of Christ and became a separate branch, now called Oriental Orthodox.</p>} />)}
                                         <ul></ul>
                                     </>
                                 }
 
-                                {leftTimeSlot(<Title crossFill="var(--thirdly)" service={<h1 style={{ color: 'var(--thirdly)', textAlign: 'start' }}>1990s</h1>} time={<p style={{ textAlign: 'start', color: 'var(--secondary)' }}>Coptic Orthodox leaders and Eastern Orthodox leaders met and agreed that both sides believe Jesus is fully God and fully human in one nature. This agreement is still awaiting full recognition.</p>} />)}
+                                {leftTimeSlot(<Title crossFill="var(--thirdly)" service={<h1 style={{ color: 'var(--thirdly)', textAlign: 'start' }}>1990s</h1>} time={<p style={{ textAlign: 'start', color: 'var(--primary)' }}>Coptic Orthodox leaders and Eastern Orthodox leaders met and agreed that both sides believe Jesus is fully God and fully human in one nature. This agreement is still awaiting full recognition.</p>} />)}
 
                             </span>
 
@@ -516,26 +517,26 @@ And in one holy, catholic and apostolic church. We confess one baptism for the r
                                 <span>
                                     <ul></ul>
 
-                                    {rightTimeSlot(<Title crossFill="var(--thirdly)" service={<h1 style={{ color: 'var(--thirdly)', textAlign: 'start' }}>325 A.D.</h1>} time={<p style={{ textAlign: 'start', color: 'var(--secondary)' }}>The Council of Nicea was held to reject the false teaching that Jesus was not entirely God. St. Athanasius of Alexandria defended the truth of Christ's divinity, and the Nicene Creed was written, still used today by the Coptic Church.</p>} />)}
+                                    {rightTimeSlot(<Title crossFill="var(--thirdly)" service={<h1 style={{ color: 'var(--thirdly)', textAlign: 'start' }}>325 A.D.</h1>} time={<p style={{ textAlign: 'start', color: 'var(--primary)' }}>The Council of Nicea was held to reject the false teaching that Jesus was not entirely God. St. Athanasius of Alexandria defended the truth of Christ's divinity, and the Nicene Creed was written, still used today by the Coptic Church.</p>} />)}
 
                                     <ul></ul>
 
-                                    {rightTimeSlot(<Title crossFill="var(--thirdly)" service={<h1 style={{ color: 'var(--thirdly)', textAlign: 'start' }}>381 A.D.</h1>} time={<p style={{ textAlign: 'start', color: 'var(--secondary)' }}>The Council of Constantinople confirmed the Holy Spirit is fully God, completing the Nicene Creed.</p>} />)}
+                                    {rightTimeSlot(<Title crossFill="var(--thirdly)" service={<h1 style={{ color: 'var(--thirdly)', textAlign: 'start' }}>381 A.D.</h1>} time={<p style={{ textAlign: 'start', color: 'var(--primary)' }}>The Council of Constantinople confirmed the Holy Spirit is fully God, completing the Nicene Creed.</p>} />)}
 
                                     <ul></ul>
 
-                                    {rightTimeSlot(<Title crossFill='var(--thirdly)' service={<h1 style={{ color: 'var(--thirdly)', textAlign: 'start' }}>451 A.D.</h1>} time={<p style={{ textAlign: 'start', color: 'var(--secondary)' }}>At the Council of Chalcedon, a split occurred. Pope Dioscorus of Alexandria rejected a new definition of Christ having "two natures." The Coptic Orthodox Church held to the belief in one united nature of Christ and became a separate branch, now called Oriental Orthodox.</p>} />)}
+                                    {rightTimeSlot(<Title crossFill='var(--thirdly)' service={<h1 style={{ color: 'var(--thirdly)', textAlign: 'start' }}>451 A.D.</h1>} time={<p style={{ textAlign: 'start', color: 'var(--primary)' }}>At the Council of Chalcedon, a split occurred. Pope Dioscorus of Alexandria rejected a new definition of Christ having "two natures." The Coptic Orthodox Church held to the belief in one united nature of Christ and became a separate branch, now called Oriental Orthodox.</p>} />)}
                                 </span>}
                         </div>
                     </span>
 
-                    <span style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space)', width: "var(--pageWidth)", padding: "var(--paddingSides)" }}>
+                    <span style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space)', width: '100%' }}>
                         <Header textColor="var(--fifthly)" title="Terms" color="var(--fifthly)" />
 
                         <Termtab
                             term="Coptic"
                             definition={<p style={{ color: 'var(--fifthly)' }}>The term <q>Coptic</q> is derived from the Greek <q>Aigyptos</q> meaning <q>Egyptian</q></p>}
-                            color="var(--secondary)"
+                            color="var(--primary)"
                         />
 
                         <Termtab
@@ -544,26 +545,26 @@ And in one holy, catholic and apostolic church. We confess one baptism for the r
                             {<p style={{ color: 'var(--fifthly)' }}>
                                 The term <q>Orthodoxy</q> here refers to the preservation of the <q>Original Faith</q> by the Copts who, throughout the ages, defended the Old Creed against the numerous attacks aimed at it.
                             </p>}
-                            color="var(--secondary)"
+                            color="var(--primary)"
                         />
 
                         <Termtab
                             term="The Coptic Language"
                             definition={<p style={{ color: 'var(--fifthly)' }}>It is the last shape of the language of the ancient Egyptians. The earlier shapes represented in the Hieroglyphic and Hieratic and Demotic alphabet became inaccessible to the growing needs of daily life. After the spread of Christianity, Egyptian scholars trans-literated Egyptian texts into the Greek alphabet, and adopted the last seven additional letters of the Coptic alphabet from their own Demotic.</p>}
-                            color="var(--secondary)"
+                            color="var(--primary)"
                         />
                     </span>
 
-                    <span style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space)', width: "var(--pageWidth)", padding: "var(--paddingSides)" }} className="sacramentsSection">
+                    <span style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space)', width: '100%' }} className="sacramentsSection">
                         <Header textColor="var(--fifthly)" title="Sacraments" color="var(--fifthly)" />
-                        <p style={{ color: 'var(--secondary)' }}>The Seven Sacraments of the Church are the channels by which we receive the graces and blessings of the Holy Spirit.<br></br><b style={{ color: 'var(--sixthly)', textDecoration: 'none' }}> - H.G. Bishop Mettaous, Bishop and Abbot of St. Mary Monastery, El-Sorian</b></p>
+                        <p style={{ color: 'var(--primary)' }}>The Seven Sacraments of the Church are the channels by which we receive the graces and blessings of the Holy Spirit.<br></br><b style={{ color: 'var(--sixthly)', textDecoration: 'none' }}> - H.G. Bishop Mettaous, Bishop and Abbot of St. Mary Monastery, El-Sorian</b></p>
 
                         <span style={{ flexDirection: resize === 2 ? 'column' : 'row' }}>
                         </span>
                     </span>
                 </span >
 
-                <div style={{ display: 'flex', flexDirection: 'column', background: 'var(--secondary)', height: 'min-content', gap: 'var(--space)', overflow: 'hidden', width: "80%", padding: "var(--paddingSides)" }}>
+                <div style={{ display: 'flex', flexDirection: 'column', background: 'var(--primary)', height: 'min-content', gap: 'var(--space)', overflow: 'hidden', width: '100%', padding: 'var(--paddingSides)' }}>
                     <Header title="Our Creed" color="var(--thirdly)" />
 
                     <span>
@@ -613,19 +614,19 @@ export const Pope = (props) => {
 
     return (
         <article className="article" style={{ paddingTop: props.height }} >
-            <div class="lengthyTabOutline">
-                <img style={{ width: '4rem', height: '4rem', marginBottom: 'var(--space)', borderRadius: 'calc(var(--space) * 5)' }} src={pope} alt="pope" />
+            <div className="lengthyTabOutline lengthyTabOutlineCentered">
+                <img style={{ width: '4rem', height: '4rem', margin: 'var(--space) 0', borderRadius: 'calc(var(--space) * 5)' }} src={pope} alt="pope" />
                 <li>
                     <h1 style={{ color: 'var(--sixthly)' }}>POPE TAWADROS II OF ALEXANDRIA</h1>
                     <p style={{ textAlign: "center", color: 'var(--sixthly)' }}>The 118th and current Pope of the Coptic Orthodox Church</p>
                 </li>
             </div>
 
-            <b style={{ color: 'var(--sixthly)', fontWeight: 'bold', textAlign: "center" }}>“I put myself in the hands of Christ, who is the true leader of the Church.” — <i style={{ fontSize: ' 0.6rem' }}>Pope Tawadros II of Alexandria</i></b>
+            <b style={{ color: 'var(--sixthly)', fontWeight: 'bold', textAlign: "center", padding: 'var(--paddingSides)' }}>“I put myself in the hands of Christ, who is the true leader of the Church.” — <i style={{ fontSize: 'var(--type-small)' }}><br/>Pope Tawadros II of Alexandria</i></b>
 
-            <p className="creed" style={{ whiteSpace: 'wrap', color: 'var(--fifthly)' }}>His Holiness Pope Tawadros II was born Wagih Sobhy Baky Soliman on November 4th, 1952 in Mansoura. His father was an irrigation engineer and his family moved around during his childhood from Mansoura to Sohag and then to Damanhour. He received his bachelor’s degree in pharmacy in 1975 from Alexandria University and earned a fellowship for the World Health Organization from the British International Health Institute in England in 1985. He attended the Coptic Seminary and graduated in 1983. He then worked as a manager in a pharmaceutical company in Damanhour that was owned by the Ministry of Health.</p>
-            <p className="creed" style={{ whiteSpace: 'wrap', color: 'var(--fifthly)' }}>His Holiness’s life has always revolved around church since his youth; he wished to live the life of monasticism. He entered the Monastery of St. Pishoy in Wadi Elnatroun on August 20th, 1986 and remained a brother for two years. He was ordained a monk on July 31, 1988 and after a year he was ordained a priest on December 23, 1989. Two months after, H.H. Pope Tawadros started serving with H.E. Metropolitan Pakhomius of Beheira on February 15th, 1990. He was ordained a bishop on June 15th, 1997 by H.H. the Late Pope Shenouda III as a General Bishop assisting H.E. Metropolitan Pakhomius. His Holiness focused on childhood whether it was in the country-wide children’s festival as well when he was in charge of the children’s committee in the Holy Synod. Before assuming the papacy, H.H. wrote twelve books.</p>
-            <p className="creed" style={{ whiteSpace: 'wrap', color: 'var(--fifthly)' }}>His Holiness was enthroned as the 118th Pope of Alexandria and Pope of the See of St. Mark on November 19th, 2012 at the Cathedral of St. Reweiss in Abbassiya, Cairo. The enthronement was presided by H.E. Metropolitan Pakhomius of Beheira, other metropolitans and bishops of the Coptic church and was attended by many delegates of Christian Churches.</p>
+            <p className="creed" style={{ whiteSpace: 'wrap', color: 'var(--fifthly)', padding: 'var(--paddingSides)' }}>His Holiness Pope Tawadros II was born Wagih Sobhy Baky Soliman on November 4th, 1952 in Mansoura. His father was an irrigation engineer and his family moved around during his childhood from Mansoura to Sohag and then to Damanhour. He received his bachelor’s degree in pharmacy in 1975 from Alexandria University and earned a fellowship for the World Health Organization from the British International Health Institute in England in 1985. He attended the Coptic Seminary and graduated in 1983. He then worked as a manager in a pharmaceutical company in Damanhour that was owned by the Ministry of Health.</p>
+            <p className="creed" style={{ whiteSpace: 'wrap', color: 'var(--fifthly)', padding: 'var(--paddingSides)' }}>His Holiness’s life has always revolved around church since his youth; he wished to live the life of monasticism. He entered the Monastery of St. Pishoy in Wadi Elnatroun on August 20th, 1986 and remained a brother for two years. He was ordained a monk on July 31, 1988 and after a year he was ordained a priest on December 23, 1989. Two months after, H.H. Pope Tawadros started serving with H.E. Metropolitan Pakhomius of Beheira on February 15th, 1990. He was ordained a bishop on June 15th, 1997 by H.H. the Late Pope Shenouda III as a General Bishop assisting H.E. Metropolitan Pakhomius. His Holiness focused on childhood whether it was in the country-wide children’s festival as well when he was in charge of the children’s committee in the Holy Synod. Before assuming the papacy, H.H. wrote twelve books.</p>
+            <p className="creed" style={{ whiteSpace: 'wrap', color: 'var(--fifthly)', padding: 'var(--paddingSides)' }}>His Holiness was enthroned as the 118th Pope of Alexandria and Pope of the See of St. Mark on November 19th, 2012 at the Cathedral of St. Reweiss in Abbassiya, Cairo. The enthronement was presided by H.E. Metropolitan Pakhomius of Beheira, other metropolitans and bishops of the Coptic church and was attended by many delegates of Christian Churches.</p>
         </article>
     )
 }

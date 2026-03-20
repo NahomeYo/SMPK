@@ -1,0 +1,72 @@
+.outline {
+  width: 4rem;
+  height: 4rem;
+}
+
+.PK002,
+.SM002 {
+  position: absolute;
+  width: 25vw;
+  top: 0;
+  mix-blend-mode: luminosity;
+  opacity: 40%;
+  z-index: -1;
+}
+
+.PK002 {
+  left: -5%;
+}
+
+.SM002 {
+  right: 0%;
+}
+
+.PK002 img,
+.SM002 img {
+  object-fit: cover;
+}
+
+footer {
+  padding-top: 30px;
+  width: 100%;
+  margin: 0;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+footer span {
+  width: 100%;
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: space-evenly;
+  gap: 30px;
+}
+
+footer span h3,
+footer span p {
+  color: var(--fifthly);
+}
+
+footer span ol:nth-of-type(3) {
+  padding: 0;
+  position: relative;
+}
+
+footer span ol:nth-of-type(3) ul {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0;
+}
+
+footer span ol:nth-of-type(3) ul svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+footer h2 {
+  color: var(--sixthly);
+}

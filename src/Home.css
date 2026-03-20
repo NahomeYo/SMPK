@@ -1,0 +1,334 @@
+.pageTitle {
+  position: relative;
+  white-space: wrap;
+  z-index: 1;
+}
+
+.pageTitle t,
+.pageTitle h1 {
+  margin: 0;
+  padding: 0;
+  line-height: 110%;
+  text-align: center;
+  filter: drop-shadow(2px 4px 2px #2f1b14d8);
+}
+
+.pageTitle t {
+  text-align: center;
+  display: block;
+}
+
+.SM,
+.PK {
+  mix-blend-mode: luminosity;
+  opacity: 50%;
+}
+
+.date {
+  position: relative;
+  padding: 0;
+}
+
+.date span {
+  z-index: 2;
+  position: relative;
+  transform: translateY(50%);
+  margin: 0;
+  padding: 0;
+}
+
+.date t,
+.date h1 {
+  color: var(--primary);
+}
+
+.date img {
+  width: 100%;
+  height: 100%;
+  top: 0;
+  margin: 0;
+  padding: 0;
+  position: absolute;
+}
+
+button svg {
+  overflow: visible;
+}
+
+button:focus-visible,
+button:focus,
+button:focus-within {
+  border: none;
+}
+
+.line {
+  filter: drop-shadow(3px 6px 2px #2f1b14a1);
+}
+
+.landingScreen {
+  height: 100vh;
+  width: 100vw;
+  padding: var(--paddingSides);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.landingArrowButton {
+  z-index: 1;
+  background: none;
+  border: none;
+}
+
+.homePage {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.homePage>article {
+  margin: 0;
+  padding-bottom: var(--sectionSpacing);
+}
+
+.homeDisplayWrapper {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.todaysEventsContainer {
+  width: 100vw;
+  padding: var(--paddingSides);
+  margin-bottom: var(--space);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  position: relative;
+}
+
+.homeSectionSurface {
+  background: var(--primary);
+  gap: var(--space);
+}
+
+.todaysEventsContent {
+  display: flex;
+  width: 100%;
+  justify-content: space-evenly;
+  z-index: 5;
+  overflow: visible;
+}
+
+.homeDateWrap {
+  display: flex;
+  position: relative;
+  justify-content: center;
+  align-content: center;
+  height: 100%;
+  flex: 1;
+  padding: 0 var(--space);
+}
+
+.todaysDateCard {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  height: min-content;
+  z-index: 1;
+  justify-content: center;
+  align-content: center;
+  padding: 0 1rem;
+  margin: 0;
+  background: var(--thirdly);
+  border-radius: var(--space);
+  position: absolute;
+  transform: translate(-50%, -50%);
+  left: 50%;
+  top: 50%;
+}
+
+.todaysDateCard * {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.todaysDateNumber {
+  text-align: center;
+}
+
+.homeCalendarImage {
+  width: 100% !important;
+  min-height: 100% !important;
+  position: relative !important;
+  margin: 0;
+}
+
+.tabs.homeTabs {
+  display: flex;
+  flex-direction: column;
+  width: 80%;
+  justify-content: start;
+  overflow-y: scroll;
+  max-height: 50vh;
+  overflow-x: hidden;
+  scrollbar-color: var(--fourthly) transparent;
+  scrollbar-width: thick;
+  position: relative;
+}
+
+.homeContentLayer {
+  z-index: 3;
+}
+
+.ourChurch {
+  width: 100vw;
+  padding: var(--paddingSides);
+  margin-bottom: var(--space);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  position: relative;
+  gap: var(--space);
+}
+
+.donationSection {
+  width: 100vw;
+  padding: var(--paddingSides);
+  margin-bottom: var(--space);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  position: relative;
+  gap: var(--space);
+}
+
+.donationVerse {
+  color: var(--fifthly);
+  text-align: center;
+}
+
+.donationVerse p,
+.donationVerse h2 {
+  margin: 0;
+}
+
+.sectionBoxContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 20%;
+  gap: 30px;
+}
+
+.sectionBoxContainer span {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sectionBoxContainer p,
+.sectionBoxContainer h3 {
+  text-align: center;
+  color: var(--fifthly);
+  margin: 0;
+}
+
+.sectionBoxContainer>img {
+  object-fit: cover;
+}
+
+.eventTab {
+  z-index: 1;
+  border: solid var(--thirdly);
+  border-radius: 20px;
+  border-width: 5px 5px 5px 20px;
+  display: inline-flex;
+  justify-content: start;
+  align-items: center;
+  gap: 40px;
+  padding-left: var(--space);
+  background: linear-gradient(91deg, rgba(194, 171, 77, 1) 44%, rgba(194, 171, 77, 0) 100%);
+}
+
+.crossContainer {
+  position: absolute;
+  z-index: 10;
+  left: 0;
+  bottom: 0;
+  display: flex;
+  flex-grow: 1;
+  width: 100%;
+  justify-content: center;
+  margin-bottom: var(--space);
+}
+
+.homeSaint {
+  width: 30%;
+  position: absolute;
+}
+
+.homeSaintLeft {
+  left: 0;
+}
+
+.homeSaintRight {
+  right: 0;
+}
+
+.homeSaintImagePk {
+  transform: translateX(-50px);
+}
+
+.tabs {
+  overflow-y: scroll;
+  max-height: 50vh;
+  width: auto;
+  overflow-x: hidden;
+  scrollbar-color: var(--fourthly) transparent;
+  scrollbar-width: thick;
+  display: none;
+  position: relative;
+}
+
+.scene {
+  position: absolute;
+  left: 0;
+  width: 100vw;
+  height: auto;
+  object-fit: cover;
+  object-position: 0% 0%;
+}
+
+.sceneForeground {
+  z-index: -2;
+  bottom: 0;
+}
+
+.sceneBackground {
+  z-index: -3;
+  bottom: -2.5%;
+}
+
+.sceneMountains {
+  z-index: -4;
+  bottom: -5%;
+}
+
+.homeMapFrame {
+  border: 0;
+  margin: 0;
+}

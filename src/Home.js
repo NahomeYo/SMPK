@@ -1,5 +1,6 @@
 import './App.css';
-import './index.css';
+import './styleguide.css';
+import './Home.css';
 import PK from './img/popeKyrillos.png';
 import SM from './img/stMina.png';
 import Phone from './img/callSvg.svg';
@@ -13,8 +14,8 @@ import Cross from './img/cross.svg';
 import foreground from './img/fore.svg';
 import background from './img/back.svg';
 import mountains from './img/mountains.svg';
-import { Header, IconHeader, SecondaryButton, SectionBox } from './designKit/Navbar.js';
-import { EventTab } from './fetchData.js';
+import { Header, IconHeader, SecondaryButton, SectionBox } from './designKit/icons.js';
+import { TodaysEventsTab } from './fetchData.js';
 import { useState, useEffect } from 'react';
 import { HomeDisplay } from './Gallery.js';
 
@@ -146,11 +147,11 @@ export function Home() {
     });
 
     return (
-        <>
+        <div className="homePage">
             <article className="landingScreen">
-                <button onClick={leftClick}>
+                <button className="landingArrowButton" onClick={leftClick}>
                     <svg width="100" height="50">
-                        <polyline className='line' points="100 0 50 25 100 50" stroke="var(--thirdly)" stroke-width="15" fill="none" />
+                        <polyline className='line' points="100 0 50 25 100 50" stroke="var(--thirdly)" strokeWidth="15" fill="none" />
                     </svg>
                 </button>
 
@@ -159,43 +160,43 @@ export function Home() {
                     <h1>COPTIC ORTHODOX CHURCH</h1>
                 </span>
 
-                <button onClick={rightClick}>
+                <button className="landingArrowButton" onClick={rightClick}>
                     <svg width="100" height="50">
-                        <polyline className='line' points="0 0 50 25 0 50" stroke="var(--thirdly)" stroke-width="15" fill="none" />
+                        <polyline className='line' points="0 0 50 25 0 50" stroke="var(--thirdly)" strokeWidth="15" fill="none" />
                     </svg>
                 </button>
 
-                <div className="crossContainer" style={{ zIndex: 1 }}>
+                <div className="crossContainer">
                     {renderCross()}
                 </div>
 
-                <span style={{ position: "absolute", left: 0, top: 0, zIndex: 0 }}>
+                <span className="homeDisplayWrapper">
                     <HomeDisplay />
                 </span>
             </article>
 
-            <article className="todaysEventsContainer" style={{ background: 'var(--secondary)', gap: 'var(--space)' }}>
+            <article className="todaysEventsContainer homeSectionSurface">
                 <Header textColor="var(--thirdly)" title="Today's events" color="var(--thirdly)" />
 
-                <span style={{ display: 'flex', width: '100%', justifyContent: 'space-evenly', zIndex: '5' }}>
-                    <div className="date" style={{ display: 'flex', justifyContent: 'center', alignContent: 'center', height: '100%', width: 'min-content', padding: "var(--space)" }}>
-                        <ul style={{ display: 'flex', flexDirection: 'column', listStyle: "none", width: "100%", height: "100%", zIndex: 1, justifyContent: "center", alignContent: "center", padding: "0 1rem", background: "var(--thirdly)", borderRadius: "var(--space)", transform: "translateY(20px)" }}>
+                <span className="todaysEventsContent">
+                    <div className="date homeDateWrap">
+                        <ul className="todaysDateCard">
                             <li>{monthString}</li>
-                            <li style={{ textAlign: "center" }}><t>{day}</t></li>
+                            <li className="todaysDateNumber"><t>{day}</t></li>
                         </ul>
-                        <img className="imgBox" src={CalenderImg} alt="calender" style={{ width: '100%' }} />
+                        <img className="imgBox homeCalendarImage" src={CalenderImg} alt="calender" />
                     </div>
 
-                    <div className="tabs" style={{ display: 'flex', flexDirection: 'column', width: '80%', justifyContent: 'space-between' }}>
-                        <EventTab color="var(--thirdly)" />
+                    <div className="tabs homeTabs">
+                        <TodaysEventsTab color="var(--thirdly)" />
                     </div>
                 </span>
 
-                <div style={{ width: "30%", position: "absolute", left: 0 }}>
-                    <img className="PK" style={{ transform: "translateX(-50px)" }} src={PK} alt="PK" />
+                <div className="homeSaint homeSaintLeft">
+                    <img className="PK homeSaintImagePk" src={PK} alt="PK" />
                 </div>
 
-                <div style={{ width: "30%", position: "absolute", right: 0 }}>
+                <div className="homeSaint homeSaintRight">
                     <img className="SM" src={SM} alt="SM" />
                 </div>
             </article>
@@ -203,9 +204,9 @@ export function Home() {
             <article className="ourChurch">
                 <Header textColor="var(--sixthly)" title="Our Church" color="var(--sixthly)" />
 
-                <span className="articleSpan" style={{ zIndex: 3 }}>
+                <span className="articleSpan homeContentLayer">
                     <div className="lengthyTab">
-                        <div class="tabHeader">
+                        <div className="tabHeader">
                             <li>
                                 <img src={aMina} alt="stMina" />
                                 <li>
@@ -221,7 +222,7 @@ export function Home() {
                     </div>
 
                     <div className="lengthyTab">
-                        <div class="tabHeader">
+                        <div className="tabHeader">
                             <li>
                                 <li>
                                     <p>We are located in</p>
@@ -237,7 +238,7 @@ export function Home() {
                             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2680.1395074274856!2d-122.14775068829961!3d47.79813137461208!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5490092cbcb21def%3A0xfefd1461ba589f76!2s21910%20WA-9%2C%20Woodinville%2C%20WA%2098072!5e0!3m2!1sen!2sus!4v1749763780543!5m2!1sen!2sus"
                             width="100%"
                             height="100%"
-                            style={{ border: 0, margin: 0 }}
+                            className="homeMapFrame"
                             allowFullScreen
                             loading="lazy"
                             referrerPolicy="no-referrer-when-downgrade"
@@ -246,23 +247,24 @@ export function Home() {
                     </div>
                 </span>
 
-                <span className="articleSpanRow" style={{ zIndex: 3 }}>
+                <span className="articleSpanRow homeContentLayer">
                     <SectionBox link="/COC" img="https://live.staticflickr.com/65535/54585598164_34d2b6fb18_z.jpg" header="Faith" paragraph="Explore the Coptic Orthodox Faith and learn more about the history and life of the Church." />
                     <SectionBox link="/Ministries" img="https://live.staticflickr.com/65535/54585412136_0cb4a303d5_z.jpg" header="Ministries" paragraph="Explore the Coptic Orthodox Faith and learn more about the history and life of the Church." />
                     <SectionBox link="/Calendar" img="https://live.staticflickr.com/65535/54196299343_c10026bd7b_z.jpg" header="Calendar" paragraph="Explore the Coptic Orthodox Faith and learn more about the history and life of the Church." />
                 </span>
 
-                <img style={{ zIndex: -2, bottom: '0%' }} className="scene" src={foreground} alt="fore" />
-                <img style={{ zIndex: -3, bottom: '-2.5%' }} className="scene" src={background} alt="back" />
-                <img style={{ zIndex: -4, bottom: '-5%' }} className="scene" src={mountains} alt="mountain" />
+                <img className="scene sceneForeground" src={foreground} alt="fore" />
+                <img className="scene sceneBackground" src={background} alt="back" />
+                <img className="scene sceneMountains" src={mountains} alt="mountain" />
 
             </article>
 
-            <article className="donationSection" style={{ margin: '2rem 0' }}>
-                <Header textColor="var(--fifthly)" title="Donate" color="var(--fifthly)" />
-                <p style={{ color: 'var(--fifthly)', textAlign: 'center' }}>He who sows sparingly will also reap sparingly, and he who sows bountifully will also reap bountifully <br />
+            <article className="donationSection">
+                <Header textColor="var(--sixthly)" title="Donate" color="var(--sixthly)" />
+                <div className="donationVerse">
+                    <p style = {{ color: "var(--fifthly)", textAlign:"center"}}>He who sows sparingly will also reap sparingly, and he who sows bountifully will also reap bountifully</p>
                     <h2 className="verse">II Corinthians 9:6</h2>
-                </p>
+                </div>
 
                 <span className="articleSpan">
                     <div className="lengthyTab">
@@ -279,7 +281,7 @@ export function Home() {
                 </span>
 
             </article>
-        </>
+        </div>
     )
 }
 
