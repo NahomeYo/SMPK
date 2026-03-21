@@ -469,19 +469,20 @@ nav span:last-of-type svg {
 
 .menuContainer.mobile.expanded .options,
 .menuContainer.mobile.expanded .noOptions {
-  top: 0;
-  left: 100%;
+  top: 50%;
+  left: calc(100% + 0.75rem);
   right: auto;
   width: max-content;
+  z-index: 1000;
 }
 
 .menuContainer.mobile.expanded .options {
   display: grid;
-  transform: translate(0.75rem, 0);
+  transform: translateY(-50%);
 }
 
 .menuContainer.mobile.expanded .noOptions {
-  transform: translate(0.75rem, -10px);
+  transform: translateY(calc(-50% - 10px));
 }
 
 .menuContainer.mobile.expanded .options button {
